@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LKPD | Ruang Guru SLB</title>
+  <meta
+    name="description"
+    content="Generator LKPD Kurikulum Merdeka untuk SLB dengan diferensiasi, asesmen awal-proses-akhir, preview siap cetak, dan ekspor Word."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell page-shell--workspace">
+    <header class="workspace-hero no-print">
+      <div>
+        <a class="workspace-hero__back" href="index.html">&larr; Kembali ke Beranda</a>
+        <h1><span>LKPD</span> Kurikulum Merdeka</h1>
+        <p>Susun lembar kerja peserta didik yang selaras dengan tujuan pembelajaran, diferensiasi kebutuhan belajar, dan asesmen awal, proses, serta akhir pembelajaran.</p>
+      </div>
+      <div class="workspace-hero__badge">Siap Pakai</div>
+    </header>
+
+    <main class="workspace-stack">
+      <section class="tool-card no-print">
+        <div class="tool-card__header">
+          <div>
+            <span class="prompt-panel__eyebrow">Acuan</span>
+            <h2>Struktur LKPD yang selaras dengan asesmen terbaru</h2>
+          </div>
+        </div>
+
+        <div class="tool-summary">
+          <span class="tool-chip">Asesmen awal</span>
+          <span class="tool-chip">Asesmen proses</span>
+          <span class="tool-chip">Asesmen akhir</span>
+          <span class="tool-chip">Diferensiasi</span>
+          <span class="tool-chip">Preview cetak</span>
+        </div>
+
+        <p class="lkpd-note">Modul ini disusun untuk membantu guru membuat LKPD yang menautkan tujuan pembelajaran, pengalaman belajar, dan bukti asesmen. Anda bisa memakainya untuk kelas reguler maupun konteks SLB dengan adaptasi dukungan yang jelas.</p>
+      </section>
+
+      <section class="tool-card no-print">
+        <div class="tool-card__header">
+          <div>
+            <span class="prompt-panel__eyebrow">Identitas</span>
+            <h2>Pengaturan LKPD</h2>
+          </div>
+          <div class="tool-actions">
+            <button id="applyTemplateButton" class="workspace-button workspace-button--ghost" type="button">Isi Template Adaptasi</button>
+            <button id="loadSampleButton" class="workspace-button workspace-button--ghost" type="button">Isi Contoh</button>
+            <button id="resetLkpdButton" class="workspace-button workspace-button--ghost" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div class="tool-fields">
+          <label class="prompt-panel__field">
+            <span class="prompt-panel__label">Judul LKPD</span>
+            <input id="titleInput" class="prompt-panel__input" type="text" placeholder="Contoh: LKPD Operasi Bilangan Bulat">
+          </label>
+
+          <label class="prompt-panel__field">
+            <span class="prompt-panel__label">Sekolah</span>
+            <input id="schoolInput" class="prompt-panel__input" type="text" placeholder="Contoh: SLB Negeri 1">
+          </label>
+
+          <label class="prompt-panel__field">
+            <span class="prompt-panel__label">Mata Pelajaran</span>
+            <input id="subjectInput" class="prompt-panel__input" type="text" placeholder="Contoh: Matematika">
+          </label>
+
+          <label class="prompt-panel__field">
+            <span class="prompt-panel__label">Fase / Kelas</span>
+            <input id="phaseInput" class="prompt-panel__input" type="text" placeholder="Contoh: Fase D / Kelas 7">
+          </label>
+
+          <label class="prompt-panel__field">
+            <span class="prompt-panel__label">Semester</span>
+            <select id="semesterInput" class="prompt-panel__input">
+              <option value="Ganjil">Ganjil</option>
+              <option value="Genap">Genap</option>
+            </select>
+          </label>
+
+          <label class="prompt-panel__field">
+            <span class="prompt-panel__label">Topik / Materi</span>
+            <input id="topicInput" class="prompt-panel__input" type="text" placeholder="Contoh: Operasi bilangan bulat">
+          </label>
+
+          <label class="prompt-panel__field tool-field--full">
+            <span class="prompt-panel__label">Tujuan Pembelajaran</span>
+            <textarea id="goalInput" class="prompt-panel__textarea prompt-panel__textarea--compact" placeholder="Tuliskan tujuan pembelajaran yang akan dilatihkan melalui LKPD ini."></textarea>
+          </label>
+
+          <label class="prompt-panel__field">
+            <span class="prompt-panel__label">Alokasi Waktu</span>
+            <input id="timeInput" class="prompt-panel__input" type="text" placeholder="Contoh: 2 x 40 menit">
+          </label>
+
+          <label class="prompt-panel__field">
+            <span class="prompt-panel__label">Karakteristik Peserta Didik</span>
+            <select id="specialNeedInput" class="prompt-panel__input">
+              <option value="Umum SLB">Umum SLB</option>
+              <option value="Tunagrahita Ringan">Tunagrahita Ringan</option>
+              <option value="Tunagrahita Sedang">Tunagrahita Sedang</option>
+              <option value="Tunarungu">Tunarungu</option>
+              <option value="Tunanetra">Tunanetra</option>
+              <option value="Tunadaksa">Tunadaksa</option>
+              <option value="Autisme">Autisme</option>
+              <option value="Hambatan Belajar Spesifik">Hambatan Belajar Spesifik</option>
+            </select>
+          </label>
+
+          <label class="prompt-panel__field tool-field--full">
+            <span class="prompt-panel__label">Profil Peserta Didik / Kebutuhan Belajar</span>
+            <textarea id="studentProfileInput" class="prompt-panel__textarea prompt-panel__textarea--compact" placeholder="Tuliskan pengetahuan awal, kebutuhan dukungan, dan kebiasaan belajar murid."></textarea>
+          </label>
+
+          <label class="prompt-panel__field tool-field--full">
+            <span class="prompt-panel__label">Media / Alat / Bahan</span>
+            <textarea id="resourcesInput" class="prompt-panel__textarea prompt-panel__textarea--compact" placeholder="Contoh: kartu angka, gambar, benda konkret, video singkat, lembar bantu visual."></textarea>
+          </label>
+
+          <label class="prompt-panel__field tool-field--full">
+            <span class="prompt-panel__label">Petunjuk untuk Peserta Didik</span>
+            <textarea id="instructionsInput" class="prompt-panel__textarea prompt-panel__textarea--compact" placeholder="Tuliskan petunjuk kerja singkat, runtut, dan mudah dipahami murid."></textarea>
+          </label>
+
+          <label class="prompt-panel__field tool-field--full">
+            <span class="prompt-panel__label">Adaptasi / Diferensiasi</span>
+            <textarea id="adaptationInput" class="prompt-panel__textarea prompt-panel__textarea--compact" placeholder="Tuliskan penyesuaian media, instruksi, waktu, bantuan, atau output tugas."></textarea>
+          </label>
+
+          <label class="prompt-panel__field tool-field--full">
+            <span class="prompt-panel__label">Kriteria Keberhasilan</span>
+            <textarea id="successCriteriaInput" class="prompt-panel__textarea prompt-panel__textarea--compact" placeholder="Tuliskan indikator sederhana yang menunjukkan murid berhasil menyelesaikan LKPD."></textarea>
+          </label>
+        </div>
+
+        <div class="lkpd-dimension-panel">
+          <div>
+            <span class="prompt-panel__label">Dimensi Profil Lulusan Prioritas</span>
+            <p class="builder-help">Pilih dimensi yang paling ingin dikuatkan melalui aktivitas LKPD ini.</p>
+          </div>
+          <div id="dimensionOptions" class="lkpd-dimension-grid"></div>
+        </div>
+
+        <div class="lkpd-assessment-grid">
+          <label class="prompt-panel__field">
+            <span class="prompt-panel__label">Asesmen Awal</span>
+            <textarea id="diagnosticInput" class="prompt-panel__textarea prompt-panel__textarea--compact" placeholder="Contoh: tanya jawab singkat, cek pengetahuan awal, pengelompokan kemampuan awal."></textarea>
+          </label>
+
+          <label class="prompt-panel__field">
+            <span class="prompt-panel__label">Asesmen Proses</span>
+            <textarea id="processAssessmentInput" class="prompt-panel__textarea prompt-panel__textarea--compact" placeholder="Contoh: observasi partisipasi, cek langkah kerja, umpan balik saat praktik."></textarea>
+          </label>
+
+          <label class="prompt-panel__field">
+            <span class="prompt-panel__label">Asesmen Akhir</span>
+            <textarea id="finalAssessmentInput" class="prompt-panel__textarea prompt-panel__textarea--compact" placeholder="Contoh: produk kerja, unjuk kerja, jawaban akhir, exit ticket."></textarea>
+          </label>
+        </div>
+
+        <div class="lkpd-assessment-grid">
+          <label class="prompt-panel__field">
+            <span class="prompt-panel__label">Pertanyaan Refleksi Murid</span>
+            <textarea id="reflectionInput" class="prompt-panel__textarea prompt-panel__textarea--compact" placeholder="Tulis satu pertanyaan refleksi per baris."></textarea>
+          </label>
+
+          <label class="prompt-panel__field">
+            <span class="prompt-panel__label">Tindak Lanjut Guru</span>
+            <textarea id="followUpInput" class="prompt-panel__textarea prompt-panel__textarea--compact" placeholder="Tuliskan penguatan, remedial, pengayaan, atau tindak lanjut setelah LKPD selesai."></textarea>
+          </label>
+        </div>
+      </section>
+
+      <section class="tool-card no-print">
+        <div class="tool-card__header">
+          <div>
+            <span class="prompt-panel__eyebrow">Aktivitas</span>
+            <h2>Rancang pengalaman belajar pada LKPD</h2>
+          </div>
+          <div class="tool-actions">
+            <button id="saveActivityButton" class="workspace-button" type="button">Simpan Aktivitas</button>
+            <button id="newActivityButton" class="workspace-button workspace-button--ghost" type="button">Aktivitas Baru</button>
+          </div>
+        </div>
+
+        <div class="tool-fields">
+          <label class="prompt-panel__field">
+            <span class="prompt-panel__label">Tahap</span>
+            <select id="stageInput" class="prompt-panel__input">
+              <option value="Orientasi">Orientasi</option>
+              <option value="Memahami">Memahami</option>
+              <option value="Mengaplikasikan">Mengaplikasikan</option>
+              <option value="Merefleksi">Merefleksi</option>
+              <option value="Tindak Lanjut">Tindak Lanjut</option>
+            </select>
+          </label>
+
+          <label class="prompt-panel__field">
+            <span class="prompt-panel__label">Judul Aktivitas</span>
+            <input id="activityTitleInput" class="prompt-panel__input" type="text" placeholder="Contoh: Mengamati contoh bilangan positif dan negatif">
+          </label>
+
+          <label class="prompt-panel__field">
+            <span class="prompt-panel__label">Durasi (menit)</span>
+            <input id="durationInput" class="prompt-panel__input" type="number" min="5" max="180" value="15">
+          </label>
+
+          <label class="prompt-panel__field tool-field--full">
+            <span class="prompt-panel__label">Arahkan Guru</span>
+            <textarea id="teacherPromptInput" class="prompt-panel__textarea prompt-panel__textarea--compact" placeholder="Tuliskan arahan singkat guru sebelum murid mengerjakan aktivitas."></textarea>
+          </label>
+
+          <label class="prompt-panel__field tool-field--full">
+            <span class="prompt-panel__label">Tugas / Aktivitas Murid</span>
+            <textarea id="studentTaskInput" class="prompt-panel__textarea prompt-panel__textarea--compact" placeholder="Tuliskan langkah kerja murid secara runtut dan mudah dipahami."></textarea>
+          </label>
+
+          <label class="prompt-panel__field">
+            <span class="prompt-panel__label">Produk / Bukti Belajar</span>
+            <input id="outputInput" class="prompt-panel__input" type="text" placeholder="Contoh: jawaban tertulis, hasil menempel gambar, presentasi singkat">
+          </label>
+
+          <label class="prompt-panel__field">
+            <span class="prompt-panel__label">Fokus Asesmen</span>
+            <input id="assessmentFocusInput" class="prompt-panel__input" type="text" placeholder="Contoh: ketepatan jawaban, kemandirian, partisipasi">
+          </label>
+
+          <label class="prompt-panel__field tool-field--full">
+            <span class="prompt-panel__label">Catatan Diferensiasi Aktivitas</span>
+            <textarea id="differentiationInput" class="prompt-panel__textarea prompt-panel__textarea--compact" placeholder="Tuliskan bantuan visual, penyederhanaan langkah, alternatif respons, atau penyesuaian alat."></textarea>
+          </label>
+        </div>
+
+        <div class="tool-toggle">
+          <input type="checkbox" checked disabled>
+          <span>Aktivitas yang Anda simpan akan langsung masuk ke preview LKPD dan bagian catatan asesmen guru.</span>
+        </div>
+      </section>
+
+      <section class="tool-card">
+        <div class="lkpd-print-header print-only">
+          <h2>LEMBAR KERJA PESERTA DIDIK</h2>
+          <p id="printMeta"></p>
+        </div>
+
+        <div class="tool-card__header no-print">
+          <div>
+            <span class="prompt-panel__eyebrow">Output</span>
+            <h2>Preview LKPD siap pakai</h2>
+          </div>
+          <div class="tool-actions">
+            <button id="saveVersionButton" class="workspace-button workspace-button--ghost" type="button">Simpan Versi</button>
+            <button id="printButton" class="workspace-button workspace-button--ghost" type="button">Cetak PDF</button>
+            <button id="exportWordButton" class="workspace-button" type="button">Unduh Word</button>
+          </div>
+        </div>
+
+        <div id="summaryGrid" class="prosem-summary-grid"></div>
+
+        <div class="tool-toggle no-print">
+          <input id="showTeacherNotesInput" type="checkbox" checked>
+          <span>Tampilkan catatan asesmen guru pada preview dan hasil ekspor.</span>
+        </div>
+
+        <div class="lkpd-board no-print">
+          <section class="lkpd-sidepanel">
+            <div class="lkpd-sidepanel__section">
+              <h3>Aktivitas Tersimpan</h3>
+              <div id="activityList" class="lkpd-activity-list"></div>
+            </div>
+
+            <div class="lkpd-sidepanel__section">
+              <h3>Versi Tersimpan</h3>
+              <div id="versionList" class="lkpd-version-list"></div>
+            </div>
+          </section>
+
+          <div id="previewSheet" class="lkpd-preview-sheet"></div>
+        </div>
+
+        <div id="printPreview" class="lkpd-preview-sheet print-only"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer site-footer--light">
+      <div class="site-footer__brand">
+        <div class="site-footer__logo" aria-hidden="true"><span class="site-footer__logo-r">R</span><span class="site-footer__logo-g">G</span></div>
+        <div class="site-footer__brand-copy">
+          <h3><span class="brand-accent">Ruang</span> Guru SLB</h3>
+          <p>Pusat akses cepat untuk administrasi, perangkat ajar, dan tautan penting.</p>
+        </div>
+      </div>
+
+      <div class="site-footer__nav">
+        <h3>Navigasi</h3>
+        <div class="site-footer__nav-groups">
+          <div class="site-footer__nav-group">
+            <span class="site-footer__nav-label">Layanan Utama</span>
+            <nav class="site-footer__links" aria-label="Layanan utama footer">
+              <a href="index.html#presensi">Presensi</a>
+              <a href="tp-atp.html">TP ATP</a>
+              <a href="modul-ajar.html">Modul Ajar</a>
+              <a href="jurnal-mengajar.html">Jurnal Mengajar</a>
+              <a href="bank-soal.html">Bank Soal</a>
+              <a href="program-semester.html">Program Semester</a>
+              <a href="program-tahunan.html">Program Tahunan</a>
+              <a href="link-penting.html">Link Penting</a>
+            </nav>
+          </div>
+          <div class="site-footer__nav-group">
+            <span class="site-footer__nav-label">Layanan Pendukung</span>
+            <nav class="site-footer__links" aria-label="Layanan pendukung footer">
+              <a href="deteksi-dini-autisme.html">Deteksi Dini Autisme</a>
+              <a href="lkpd.html">LKPD</a>
+              <a href="akses-minat-bakat.html">Minat Bakat</a>
+              <a href="akses-gaya-belajar.html">Gaya Belajar</a>
+              <a href="akses-kecerdasan-majemuk.html">Kecerdasan Majemuk</a>
+              <a href="akses-tipe-kepribadian.html">Tipe Kepribadian</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="site-footer__panel">
+        <h3>Hubungi Kami</h3>
+        <div class="site-footer__contact-links" aria-label="Kontak footer">
+          <a class="site-footer__contact site-footer__contact--email" href="mailto:harianpixel@gmail.com" aria-label="Email harianpixel@gmail.com">
+            <span class="sr-only">Email</span>
+          </a>
+          <a class="site-footer__contact site-footer__contact--wa" href="https://wa.me/6285171710881" target="_blank" rel="noreferrer noopener" aria-label="WhatsApp +6285171710881">
+            <span class="sr-only">WhatsApp</span>
+          </a>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        &copy; 2026 <span class="brand-accent">Ruang</span> Guru SLB | Made with &#10084; By Ayah Yumna
+      </div>
+    </footer>
+  </div>
+
+    <script src="navbar.js"></script>
+  <script src="lkpd.js"></script>
+  <a class="floating-contact floating-contact--top no-print" href="#" aria-label="Kembali ke atas">
+    <span class="sr-only">Kembali ke atas</span>
+  </a>
+</body>
+</html>

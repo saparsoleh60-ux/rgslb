@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akses Tipe Kepribadian | Ruang Guru SLB</title>
+  <meta
+    name="description"
+    content="Modul Akses Tipe Kepribadian untuk memetakan kecenderungan kepribadian siswa dengan validasi email, kuisioner, hasil otomatis, strategi pendampingan, dan riwayat asesmen."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell page-shell--workspace">
+    <header class="workspace-hero">
+      <div>
+        <a class="workspace-hero__back" href="index.html">&larr; Kembali ke Beranda</a>
+        <h1><span>Akses</span> Tipe Kepribadian</h1>
+        <p>Validasi email peserta didik, isi kuisioner kepribadian, lalu dapatkan tipe dominan, gambaran karakter belajar, dan strategi pendampingan yang sesuai.</p>
+      </div>
+      <div class="workspace-hero__badge">Temperamen</div>
+    </header>
+
+    <main class="workspace-stack">
+      <section class="tool-card no-print">
+        <div class="tool-card__header">
+          <div>
+            <span class="prompt-panel__eyebrow">Referensi Alur</span>
+            <h2>Validasi email lalu isi tes kepribadian</h2>
+          </div>
+        </div>
+
+        <div class="tool-summary">
+          <span class="tool-chip">Validasi email</span>
+          <span class="tool-chip">Tes kepribadian</span>
+          <span class="tool-chip">Skor otomatis</span>
+          <span class="tool-chip">Profil dominan</span>
+          <span class="tool-chip">Riwayat asesmen</span>
+        </div>
+
+        <p class="personality-note">Modul ini mengikuti pola dasar akses siswa pada situs referensi, lalu saya sempurnakan dengan profil 4 tipe temperamen yang lebih praktis dibaca guru untuk kebutuhan pembelajaran dan pendampingan.</p>
+      </section>
+
+      <section class="tool-card tool-card--input no-print">
+        <div class="tool-card__header">
+          <div>
+            <span class="prompt-panel__eyebrow">Validasi</span>
+            <h2>Identitas peserta didik</h2>
+          </div>
+          <div class="tool-actions">
+            <button id="validateAccessButton" class="workspace-button" type="button">Validasi Email</button>
+            <button id="loadSampleButton" class="workspace-button workspace-button--ghost" type="button">Isi Contoh</button>
+            <button id="resetAssessmentButton" class="workspace-button workspace-button--ghost" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div class="tool-fields">
+          <label class="builder-field">
+            <span class="prompt-panel__label">Nama Peserta Didik</span>
+            <input id="studentNameInput" class="prompt-panel__input" type="text" placeholder="Contoh: Zafira Khansa">
+          </label>
+
+          <label class="builder-field">
+            <span class="prompt-panel__label">Email Peserta Didik</span>
+            <input id="studentEmailInput" class="prompt-panel__input" type="email" placeholder="nama@email.com">
+          </label>
+
+          <label class="builder-field">
+            <span class="prompt-panel__label">Kelas</span>
+            <input id="studentClassInput" class="prompt-panel__input" type="text" placeholder="Contoh: IX">
+          </label>
+
+          <label class="builder-field">
+            <span class="prompt-panel__label">Sekolah</span>
+            <input id="schoolNameInput" class="prompt-panel__input" type="text" placeholder="Nama satuan pendidikan">
+          </label>
+
+          <label class="builder-field">
+            <span class="prompt-panel__label">Kebutuhan Dukungan</span>
+            <input id="supportNotesInput" class="prompt-panel__input" type="text" placeholder="Pendampingan sosial, instruksi singkat, visual, dll">
+          </label>
+
+          <label class="builder-field">
+            <span class="prompt-panel__label">Catatan Guru</span>
+            <input id="teacherNotesInput" class="prompt-panel__input" type="text" placeholder="Catatan singkat untuk tindak lanjut">
+          </label>
+        </div>
+
+        <p id="accessStatus" class="personality-status" aria-live="polite"></p>
+      </section>
+
+      <section class="tool-card tool-card--input no-print">
+        <div class="tool-card__header">
+          <div>
+            <span class="prompt-panel__eyebrow">Kuisioner</span>
+            <h2>Pernyataan tipe kepribadian</h2>
+          </div>
+        </div>
+
+        <p class="personality-note">Skala 1 berarti sangat tidak sesuai, dan skala 5 berarti sangat sesuai. Kuisioner aktif setelah email divalidasi.</p>
+        <div id="questionnaireGrid" class="personality-question-grid"></div>
+      </section>
+
+      <section class="tool-card tool-card--result">
+        <div class="tool-card__header">
+          <div>
+            <span class="prompt-panel__eyebrow">Hasil</span>
+            <h2>Profil tipe kepribadian</h2>
+          </div>
+          <div class="tool-actions no-print">
+            <button id="saveResultButton" class="workspace-button workspace-button--ghost" type="button">Simpan Hasil</button>
+            <button id="exportWordButton" class="workspace-button workspace-button--ghost" type="button">Unduh Word</button>
+            <button id="printButton" class="workspace-button" type="button">Cetak PDF</button>
+          </div>
+        </div>
+
+        <div class="personality-print-header print-only">
+          <h2>Hasil Asesmen Tipe Kepribadian</h2>
+          <p id="printIdentity"></p>
+        </div>
+
+        <div id="summaryGrid" class="personality-summary-grid"></div>
+
+        <div class="personality-result-layout">
+          <section class="personality-panel">
+            <div class="personality-panel__header">
+              <h3>Tipe dominan</h3>
+              <div id="dominantTypes" class="personality-chip-list"></div>
+            </div>
+            <p id="profileSummary" class="personality-profile-summary"></p>
+            <div id="typeChart" class="personality-chart"></div>
+          </section>
+
+          <section class="personality-panel">
+            <div class="personality-panel__header">
+              <h3>Strategi pendampingan</h3>
+            </div>
+            <div id="recommendationList" class="personality-recommendation-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="tool-card no-print">
+        <div class="tool-card__header">
+          <div>
+            <span class="prompt-panel__eyebrow">Riwayat</span>
+            <h2>Hasil tersimpan</h2>
+          </div>
+        </div>
+
+        <div id="historyList" class="personality-history-list"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer site-footer--light">
+      <div class="site-footer__brand">
+        <div class="site-footer__logo" aria-hidden="true"><span class="site-footer__logo-r">R</span><span class="site-footer__logo-g">G</span></div>
+        <div class="site-footer__brand-copy">
+          <h3><span class="brand-accent">Ruang</span> Guru SLB</h3>
+          <p>Pusat akses cepat untuk administrasi, perangkat ajar, dan tautan penting.</p>
+        </div>
+      </div>
+
+      <div class="site-footer__nav">
+        <h3>Navigasi</h3>
+        <div class="site-footer__nav-groups">
+          <div class="site-footer__nav-group">
+            <span class="site-footer__nav-label">Layanan Utama</span>
+            <nav class="site-footer__links" aria-label="Layanan utama footer">
+              <a href="index.html#presensi">Presensi</a>
+              <a href="tp-atp.html">TP ATP</a>
+              <a href="modul-ajar.html">Modul Ajar</a>
+              <a href="jurnal-mengajar.html">Jurnal Mengajar</a>
+              <a href="bank-soal.html">Bank Soal</a>
+              <a href="program-semester.html">Program Semester</a>
+              <a href="program-tahunan.html">Program Tahunan</a>
+              <a href="link-penting.html">Link Penting</a>
+            </nav>
+          </div>
+          <div class="site-footer__nav-group">
+            <span class="site-footer__nav-label">Layanan Pendukung</span>
+            <nav class="site-footer__links" aria-label="Layanan pendukung footer">
+              <a href="deteksi-dini-autisme.html">Deteksi Dini Autisme</a>
+              <a href="lkpd.html">LKPD</a>
+              <a href="akses-minat-bakat.html">Minat Bakat</a>
+              <a href="akses-gaya-belajar.html">Gaya Belajar</a>
+              <a href="akses-kecerdasan-majemuk.html">Kecerdasan Majemuk</a>
+              <a href="akses-tipe-kepribadian.html">Tipe Kepribadian</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="site-footer__panel">
+        <h3>Hubungi Kami</h3>
+        <div class="site-footer__contact-links" aria-label="Kontak footer">
+          <a class="site-footer__contact site-footer__contact--email" href="mailto:harianpixel@gmail.com" aria-label="Email harianpixel@gmail.com">
+            <span class="sr-only">Email</span>
+          </a>
+          <a class="site-footer__contact site-footer__contact--wa" href="https://wa.me/6285171710881" target="_blank" rel="noreferrer noopener" aria-label="WhatsApp +6285171710881">
+            <span class="sr-only">WhatsApp</span>
+          </a>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        &copy; 2026 <span class="brand-accent">Ruang</span> Guru SLB | Made with &#10084; By Ayah Yumna
+      </div>
+    </footer>
+  </div>
+    <script src="navbar.js"></script>
+  <script src="akses-tipe-kepribadian.js"></script>
+  <a class="floating-contact floating-contact--top no-print" href="#" aria-label="Kembali ke atas">
+    <span class="sr-only">Kembali ke atas</span>
+  </a>
+</body>
+</html>
